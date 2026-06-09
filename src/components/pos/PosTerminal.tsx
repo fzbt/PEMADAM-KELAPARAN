@@ -146,7 +146,7 @@ export default function PosTerminal() {
                       exit={{ opacity: 0, scale: 0.9 }}
                       transition={{ duration: 0.2 }}
                     >
-                      <Card className={`cursor-pointer transition-all hover:shadow-md ${isOutOfStock ? 'opacity-50' : 'hover:border-orange-300 dark:hover:border-orange-700'} ${inCart > 0 ? 'border-orange-400 dark:border-orange-600 ring-1 ring-orange-400/30' : ''}`}>
+                      <Card className={`cursor-pointer transition-all hover:shadow-md ${isOutOfStock ? 'opacity-50' : 'hover:border-red-300 dark:hover:border-red-700'} ${inCart > 0 ? 'border-red-400 dark:border-red-600 ring-1 ring-red-400/30' : ''}`}>
                         <CardContent className="p-3">
                           <div className="h-20 rounded-lg bg-muted flex items-center justify-center overflow-hidden mb-2">
                             {product.image ? (
@@ -158,7 +158,7 @@ export default function PosTerminal() {
                           <p className="text-sm font-medium truncate">{product.name}</p>
                           <p className="text-xs text-muted-foreground">{product.category}</p>
                           <div className="flex items-center justify-between mt-1.5">
-                            <p className="text-sm font-bold text-orange-600 dark:text-orange-400">{formatRupiah(product.price)}</p>
+                            <p className="text-sm font-bold text-red-600 dark:text-red-400">{formatRupiah(product.price)}</p>
                             {isOutOfStock ? (
                               <Badge variant="destructive" className="text-[10px] px-1 py-0">Habis</Badge>
                             ) : (
@@ -189,7 +189,7 @@ export default function PosTerminal() {
                           ) : (
                             <Button
                               size="sm"
-                              className="w-full mt-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white h-7 text-xs"
+                              className="w-full mt-2 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white h-7 text-xs"
                               onClick={() => addToCart(product)}
                             >
                               <Plus className="h-3 w-3 mr-1" />
@@ -208,13 +208,13 @@ export default function PosTerminal() {
       </div>
 
       {/* Right: Cart */}
-      <div className="w-full lg:w-96 border-t lg:border-t-0 lg:border-l border-orange-200 dark:border-orange-900/50 bg-white dark:bg-gray-950 flex flex-col">
+      <div className="w-full lg:w-96 border-t lg:border-t-0 lg:border-l border-red-200 dark:border-red-900/50 bg-white dark:bg-gray-950 flex flex-col">
         <CardHeader className="pb-2 pt-4 px-4">
           <CardTitle className="text-lg flex items-center gap-2">
-            <ShoppingCart className="h-5 w-5 text-orange-500" />
+            <ShoppingCart className="h-5 w-5 text-red-500" />
             Keranjang
             {cartItems.length > 0 && (
-              <Badge className="bg-orange-500 text-white ml-auto">{cartItems.length}</Badge>
+              <Badge className="bg-red-600 text-white ml-auto">{cartItems.length}</Badge>
             )}
           </CardTitle>
         </CardHeader>
@@ -234,7 +234,7 @@ export default function PosTerminal() {
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     exit={{ opacity: 0, x: -20 }}
-                    className="flex items-center gap-2 p-2 rounded-lg bg-orange-50 dark:bg-orange-950/20"
+                    className="flex items-center gap-2 p-2 rounded-lg bg-red-50 dark:bg-red-950/20"
                   >
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium truncate">{item.product.name}</p>
@@ -262,10 +262,10 @@ export default function PosTerminal() {
           )}
         </ScrollArea>
 
-        <div className="border-t border-orange-200 dark:border-orange-900/50 p-4 space-y-3">
+        <div className="border-t border-red-200 dark:border-red-900/50 p-4 space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium">Total</span>
-            <span className="text-xl font-bold text-orange-600 dark:text-orange-400">{formatRupiah(total)}</span>
+            <span className="text-xl font-bold text-red-600 dark:text-red-400">{formatRupiah(total)}</span>
           </div>
 
           <div className="space-y-2">
@@ -303,7 +303,7 @@ export default function PosTerminal() {
             <Button
               onClick={handlePay}
               disabled={cartItems.length === 0 || paymentAmount < total || paying}
-              className="flex-1 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white"
+              className="flex-1 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white"
             >
               {paying ? (
                 <Loader2 className="h-4 w-4 animate-spin mr-2" />

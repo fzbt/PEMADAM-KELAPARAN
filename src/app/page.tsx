@@ -47,12 +47,12 @@ export default function Home() {
 
   if (checking) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-red-50 via-rose-50 to-orange-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950">
         <div className="flex flex-col items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-orange-400 to-amber-500 shadow-lg animate-pulse">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-red-500 to-rose-600 shadow-lg animate-pulse">
             <span className="text-2xl">🔥</span>
           </div>
-          <div className="flex items-center gap-2 text-orange-600 dark:text-orange-400">
+          <div className="flex items-center gap-2 text-red-600 dark:text-red-400">
             <Loader2 className="h-4 w-4 animate-spin" />
             <span className="text-sm font-medium">Memuat...</span>
           </div>

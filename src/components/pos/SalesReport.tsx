@@ -119,7 +119,7 @@ export default function SalesReport() {
           formatRupiah(t.totalPrice),
         ]),
         styles: { fontSize: 9 },
-        headStyles: { fillColor: [234, 88, 12] },
+        headStyles: { fillColor: [220, 38, 38] },
       });
 
       const finalY = (doc as jsPDF & { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 10;
@@ -143,7 +143,7 @@ export default function SalesReport() {
           <h1 className="text-2xl font-bold">Laporan Penjualan</h1>
           <p className="text-muted-foreground">Ringkasan transaksi penjualan</p>
         </div>
-        <Button onClick={exportPDF} className="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white shadow-md">
+        <Button onClick={exportPDF} className="bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white shadow-md">
           <FileDown className="mr-2 h-4 w-4" />
           Export PDF
         </Button>
@@ -154,7 +154,7 @@ export default function SalesReport() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <Card>
             <CardContent className="p-4 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-orange-400 to-amber-500 text-white">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-red-500 to-rose-600 text-white">
                 <DollarSign className="h-5 w-5" />
               </div>
               <div>
@@ -165,7 +165,7 @@ export default function SalesReport() {
           </Card>
           <Card>
             <CardContent className="p-4 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 to-yellow-500 text-white">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-rose-500 to-red-600 text-white">
                 <Receipt className="h-5 w-5" />
               </div>
               <div>
@@ -176,7 +176,7 @@ export default function SalesReport() {
           </Card>
           <Card>
             <CardContent className="p-4 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-orange-500 to-red-500 text-white">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-red-600 to-rose-600 text-white">
                 <TrendingUp className="h-5 w-5" />
               </div>
               <div>
@@ -266,7 +266,7 @@ export default function SalesReport() {
                             {tx.createdAt ? format(new Date(tx.createdAt), 'dd/MM/yyyy HH:mm') : '-'}
                           </TableCell>
                           <TableCell className="text-center">{totalItems}</TableCell>
-                          <TableCell className="text-right font-semibold text-orange-600 dark:text-orange-400">
+                          <TableCell className="text-right font-semibold text-red-600 dark:text-red-400">
                             {formatRupiah(tx.totalPrice)}
                           </TableCell>
                           <TableCell>
@@ -289,7 +289,7 @@ export default function SalesReport() {
                                 <div className="border-t pt-2 mt-2 space-y-1">
                                   <div className="flex justify-between text-sm">
                                     <span>Total</span>
-                                    <span className="font-bold text-orange-600 dark:text-orange-400">{formatRupiah(tx.totalPrice)}</span>
+                                    <span className="font-bold text-red-600 dark:text-red-400">{formatRupiah(tx.totalPrice)}</span>
                                   </div>
                                   <div className="flex justify-between text-sm">
                                     <span>Bayar</span>
@@ -333,7 +333,7 @@ export default function SalesReport() {
                               {tx.createdAt ? format(new Date(tx.createdAt), 'dd/MM HH:mm', { locale: localeId }) : '-'}
                             </span>
                           </div>
-                          <p className="text-sm font-bold text-orange-600 dark:text-orange-400 mt-1">{formatRupiah(tx.totalPrice)}</p>
+                          <p className="text-sm font-bold text-red-600 dark:text-red-400 mt-1">{formatRupiah(tx.totalPrice)}</p>
                           <p className="text-xs text-muted-foreground">{tx.kasir?.username || '-'} • {totalItems} item</p>
                         </div>
                         {isExpanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}

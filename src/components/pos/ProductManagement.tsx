@@ -194,7 +194,7 @@ export default function ProductManagement() {
   const getStockBadge = (stock: number) => {
     if (stock === 0) return <Badge variant="destructive">Habis</Badge>;
     if (stock < 5) return <Badge className="bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-400 border-red-200 dark:border-red-800">Stok Rendah</Badge>;
-    if (stock < 10) return <Badge className="bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-400 border-orange-200 dark:border-orange-800">Menipis</Badge>;
+    if (stock < 10) return <Badge className="bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-400 border-red-200 dark:border-red-800">Menipis</Badge>;
     return <Badge className="bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-400 border-green-200 dark:border-green-800">Tersedia</Badge>;
   };
 
@@ -205,7 +205,7 @@ export default function ProductManagement() {
           <h1 className="text-2xl font-bold">Kelola Barang</h1>
           <p className="text-muted-foreground">Kelola produk kantin</p>
         </div>
-        <Button onClick={openAddDialog} className="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white shadow-md">
+        <Button onClick={openAddDialog} className="bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white shadow-md">
           <Plus className="mr-2 h-4 w-4" />
           Tambah Barang
         </Button>
@@ -293,7 +293,7 @@ export default function ProductManagement() {
                             variant="ghost"
                             size="sm"
                             onClick={() => { setStockProduct(product); setStockDialogOpen(true); }}
-                            className="text-orange-600 hover:text-orange-700 hover:bg-orange-50 dark:hover:bg-orange-950/50"
+                            className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/50"
                           >
                             +Stok
                           </Button>
@@ -356,11 +356,11 @@ export default function ProductManagement() {
                         </div>
                         <div className="flex items-center justify-between mt-2">
                           <div>
-                            <p className="text-sm font-bold text-orange-600 dark:text-orange-400">{formatRupiah(product.price)}</p>
+                            <p className="text-sm font-bold text-red-600 dark:text-red-400">{formatRupiah(product.price)}</p>
                             <p className="text-xs text-muted-foreground">Stok: {product.stock}</p>
                           </div>
                           <div className="flex gap-1">
-                            <Button variant="outline" size="sm" onClick={() => { setStockProduct(product); setStockDialogOpen(true); }} className="text-orange-600 h-8 text-xs">
+                            <Button variant="outline" size="sm" onClick={() => { setStockProduct(product); setStockDialogOpen(true); }} className="text-red-600 h-8 text-xs">
                               +Stok
                             </Button>
                             <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => openEditDialog(product)}>
@@ -435,9 +435,9 @@ export default function ProductManagement() {
                   </div>
                 )}
                 <label className="cursor-pointer">
-                  <div className="flex items-center gap-2 px-4 py-2 border border-dashed border-orange-300 dark:border-orange-800 rounded-lg hover:bg-orange-50 dark:hover:bg-orange-950/30 transition-colors">
-                    <Upload className="h-4 w-4 text-orange-500" />
-                    <span className="text-sm text-orange-600 dark:text-orange-400">Pilih Gambar</span>
+                  <div className="flex items-center gap-2 px-4 py-2 border border-dashed border-red-300 dark:border-red-800 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors">
+                    <Upload className="h-4 w-4 text-red-500" />
+                    <span className="text-sm text-red-600 dark:text-red-400">Pilih Gambar</span>
                   </div>
                   <input
                     type="file"
@@ -457,7 +457,7 @@ export default function ProductManagement() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setEditDialogOpen(false)}>Batal</Button>
-            <Button onClick={handleSave} disabled={saving} className="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white">
+            <Button onClick={handleSave} disabled={saving} className="bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white">
               {saving ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
               {editingProduct ? 'Simpan' : 'Tambah'}
             </Button>
@@ -508,7 +508,7 @@ export default function ProductManagement() {
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setStockDialogOpen(false)}>Batal</Button>
-            <Button onClick={handleAddStock} disabled={addingStock || !stockAdd} className="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white">
+            <Button onClick={handleAddStock} disabled={addingStock || !stockAdd} className="bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white">
               {addingStock ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
               Tambah Stok
             </Button>

@@ -131,7 +131,7 @@ export default function ReceiptDialog({ open, onClose, transaction, kasirName }:
     <Dialog open={open} onOpenChange={() => {}}>
       <DialogContent className="sm:max-w-md" onInteractOutside={(e) => e.preventDefault()}>
         <DialogHeader>
-          <DialogTitle className="text-center text-orange-600 dark:text-orange-400 flex items-center justify-center gap-2">
+          <DialogTitle className="text-center text-red-600 dark:text-red-400 flex items-center justify-center gap-2">
             🔥 Struk Transaksi 🔥
           </DialogTitle>
           <DialogDescription className="text-center">Stand Kantin Pemadam Kelaparan</DialogDescription>
@@ -165,7 +165,7 @@ export default function ReceiptDialog({ open, onClose, transaction, kasirName }:
           <div className="space-y-1.5">
             <div className="flex justify-between text-sm">
               <span>Total</span>
-              <span className="font-bold text-lg text-orange-600 dark:text-orange-400">{formatRupiah(tx.totalPrice || 0)}</span>
+              <span className="font-bold text-lg text-red-600 dark:text-red-400">{formatRupiah(tx.totalPrice || 0)}</span>
             </div>
             <div className="flex justify-between text-sm">
               <span>Bayar</span>
@@ -187,7 +187,7 @@ export default function ReceiptDialog({ open, onClose, transaction, kasirName }:
           <div className="flex gap-2 pt-2">
             <Button
               onClick={handlePrint}
-              className="flex-1 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white"
+              className="flex-1 bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white"
             >
               <Printer className="h-4 w-4 mr-2" />
               Cetak Struk
@@ -195,7 +195,7 @@ export default function ReceiptDialog({ open, onClose, transaction, kasirName }:
             <Button
               onClick={onClose}
               variant="outline"
-              className="flex-1 border-orange-200 dark:border-orange-800"
+              className="flex-1 border-red-200 dark:border-red-800"
             >
               <PlusCircle className="h-4 w-4 mr-2" />
               Transaksi Baru

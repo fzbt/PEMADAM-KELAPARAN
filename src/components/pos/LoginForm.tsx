@@ -62,27 +62,27 @@ export default function LoginForm() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 p-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-red-50 via-rose-50 to-orange-50 dark:from-gray-950 dark:via-gray-900 dark:to-gray-950 p-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
         className="w-full max-w-md"
       >
-        <Card className="border-orange-200 dark:border-orange-900/50 shadow-xl">
+        <Card className="border-red-200 dark:border-red-900/50 shadow-xl">
           <CardHeader className="text-center pb-2">
             <motion.div
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ type: 'spring', stiffness: 200, delay: 0.2 }}
-              className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-orange-400 to-amber-500 shadow-lg"
+              className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-red-500 to-rose-600 shadow-lg"
             >
               <Flame className="h-8 w-8 text-white" />
             </motion.div>
-            <CardTitle className="text-2xl font-bold bg-gradient-to-r from-orange-600 to-amber-600 dark:from-orange-400 dark:to-amber-400 bg-clip-text text-transparent">
+            <CardTitle className="text-2xl font-bold bg-gradient-to-r from-red-700 to-rose-700 dark:from-red-400 dark:to-rose-400 bg-clip-text text-transparent">
               Stand Kantin
             </CardTitle>
-            <CardDescription className="text-lg font-semibold text-amber-700 dark:text-amber-400">
+            <CardDescription className="text-lg font-semibold text-red-700 dark:text-red-400">
               Pemadam Kelaparan 🔥
             </CardDescription>
           </CardHeader>
@@ -108,7 +108,7 @@ export default function LoginForm() {
                     placeholder="Masukkan username"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
-                    className="pl-9 border-orange-200 dark:border-orange-900/50 focus-visible:ring-orange-400"
+                    className="pl-9 border-red-200 dark:border-red-900/50 focus-visible:ring-red-400"
                     required
                   />
                 </div>
@@ -125,14 +125,14 @@ export default function LoginForm() {
                     placeholder="Masukkan password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="pl-9 border-orange-200 dark:border-orange-900/50 focus-visible:ring-orange-400"
+                    className="pl-9 border-red-200 dark:border-red-900/50 focus-visible:ring-red-400"
                     required
                   />
                 </div>
               </div>
               <Button
                 type="submit"
-                className="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-semibold shadow-md"
+                className="w-full bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white font-semibold shadow-md"
                 disabled={loading}
               >
                 {loading ? (
@@ -158,7 +158,7 @@ export default function LoginForm() {
               <Button
                 type="button"
                 variant="outline"
-                className="w-full border-orange-200 dark:border-orange-900/50 text-orange-600 dark:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-950/50"
+                className="w-full border-red-200 dark:border-red-900/50 text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/50"
                 onClick={handleSeed}
                 disabled={seeding}
               >

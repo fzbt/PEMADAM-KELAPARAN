@@ -72,7 +72,7 @@ export default function AdminDashboard() {
       value: data ? formatRupiah(data.totalSales) : '-',
       icon: <DollarSign className="h-5 w-5" />,
       description: `Hari ini: ${data ? formatRupiah(data.todaySales) : '-'}`,
-      color: 'from-orange-400 to-amber-500',
+      color: 'from-red-500 to-rose-600',
       textColor: 'text-white',
     },
     {
@@ -80,7 +80,7 @@ export default function AdminDashboard() {
       value: data?.totalTransactions?.toString() ?? '-',
       icon: <ShoppingCart className="h-5 w-5" />,
       description: `Hari ini: ${data?.todayTransactions ?? '-'}`,
-      color: 'from-amber-400 to-yellow-500',
+      color: 'from-rose-500 to-red-600',
       textColor: 'text-white',
     },
     {
@@ -88,7 +88,7 @@ export default function AdminDashboard() {
       value: data?.totalProducts?.toString() ?? '-',
       icon: <Package className="h-5 w-5" />,
       description: 'Produk terdaftar',
-      color: 'from-orange-500 to-red-500',
+      color: 'from-red-600 to-rose-600',
       textColor: 'text-white',
     },
     {

@@ -61,21 +61,21 @@ export default function StockReport() {
   const getStockColor = (stock: number) => {
     if (stock === 0) return 'text-red-600 dark:text-red-400 font-bold';
     if (stock < 5) return 'text-red-500 dark:text-red-400 font-semibold';
-    if (stock < 10) return 'text-orange-500 dark:text-orange-400 font-semibold';
+    if (stock < 10) return 'text-red-500 dark:text-red-400 font-semibold';
     return 'text-green-600 dark:text-green-400 font-semibold';
   };
 
   const getStockBg = (stock: number) => {
     if (stock === 0) return 'bg-red-50 dark:bg-red-950/30';
     if (stock < 5) return 'bg-red-50 dark:bg-red-950/20';
-    if (stock < 10) return 'bg-orange-50 dark:bg-orange-950/20';
+    if (stock < 10) return 'bg-red-50 dark:bg-red-950/20';
     return '';
   };
 
   const getStatusBadge = (stock: number) => {
     if (stock === 0) return <Badge variant="destructive">Habis</Badge>;
     if (stock < 5) return <Badge className="bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-400 border-red-200 dark:border-red-800">Kritis</Badge>;
-    if (stock < 10) return <Badge className="bg-orange-100 text-orange-700 dark:bg-orange-950 dark:text-orange-400 border-orange-200 dark:border-orange-800">Menipis</Badge>;
+    if (stock < 10) return <Badge className="bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-400 border-red-200 dark:border-red-800">Menipis</Badge>;
     return <Badge className="bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-400 border-green-200 dark:border-green-800">Aman</Badge>;
   };
 
@@ -104,7 +104,7 @@ export default function StockReport() {
           p.stock === 0 ? 'Habis' : p.stock < 5 ? 'Kritis' : p.stock < 10 ? 'Menipis' : 'Aman',
         ]),
         styles: { fontSize: 9 },
-        headStyles: { fillColor: [234, 88, 12] },
+        headStyles: { fillColor: [220, 38, 38] },
       });
 
       const finalY = (doc as jsPDF & { lastAutoTable: { finalY: number } }).lastAutoTable.finalY + 10;
@@ -127,7 +127,7 @@ export default function StockReport() {
           <h1 className="text-2xl font-bold">Laporan Stok</h1>
           <p className="text-muted-foreground">Pantau ketersediaan stok produk</p>
         </div>
-        <Button onClick={exportPDF} className="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white shadow-md">
+        <Button onClick={exportPDF} className="bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white shadow-md">
           <FileDown className="mr-2 h-4 w-4" />
           Export PDF
         </Button>
@@ -148,10 +148,10 @@ export default function StockReport() {
               <p className="text-xl font-bold">{summary.totalStock}</p>
             </CardContent>
           </Card>
-          <Card className="border-orange-200 dark:border-orange-900/50">
+          <Card className="border-red-200 dark:border-red-900/50">
             <CardContent className="p-4 text-center">
               <p className="text-xs text-muted-foreground">Stok Menipis</p>
-              <p className="text-xl font-bold text-orange-600 dark:text-orange-400">{summary.lowStockCount}</p>
+              <p className="text-xl font-bold text-red-600 dark:text-red-400">{summary.lowStockCount}</p>
             </CardContent>
           </Card>
           <Card className="border-red-200 dark:border-red-900/50">
@@ -274,9 +274,9 @@ export default function StockReport() {
       </div>
 
       {summary && summary.lowStockCount > 0 && (
-        <Card className="border-orange-200 dark:border-orange-900/50">
+        <Card className="border-red-200 dark:border-red-900/50">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm flex items-center gap-2 text-orange-600 dark:text-orange-400">
+            <CardTitle className="text-sm flex items-center gap-2 text-red-600 dark:text-red-400">
               <AlertTriangle className="h-4 w-4" />
               Perhatian
             </CardTitle>

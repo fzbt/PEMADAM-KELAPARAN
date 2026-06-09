@@ -47,14 +47,14 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-orange-200 dark:border-orange-900/50 bg-white/80 dark:bg-gray-950/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-red-200 dark:border-red-900/50 bg-white/80 dark:bg-gray-950/80 backdrop-blur-md">
       <div className="flex h-14 items-center px-4 md:px-6">
         {/* Logo */}
         <div className="flex items-center gap-2 mr-4">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-orange-400 to-amber-500 shadow-sm">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-red-500 to-rose-600 shadow-sm">
             <Flame className="h-4 w-4 text-white" />
           </div>
-          <span className="hidden sm:inline font-bold text-sm bg-gradient-to-r from-orange-600 to-amber-600 dark:from-orange-400 dark:to-amber-400 bg-clip-text text-transparent">
+          <span className="hidden sm:inline font-bold text-sm bg-gradient-to-r from-red-700 to-rose-700 dark:from-red-400 dark:to-rose-400 bg-clip-text text-transparent">
             Pemadam Kelaparan
           </span>
         </div>
@@ -68,8 +68,8 @@ export default function Navbar() {
               size="sm"
               className={
                 currentPage === link.page
-                  ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white hover:from-orange-600 hover:to-amber-600 shadow-sm'
-                  : 'text-muted-foreground hover:text-orange-600 dark:hover:text-orange-400'
+                  ? 'bg-gradient-to-r from-red-600 to-rose-600 text-white hover:from-red-700 hover:to-rose-700 shadow-sm'
+                  : 'text-muted-foreground hover:text-red-600 dark:hover:text-red-400'
               }
               onClick={() => handleNavClick(link.page)}
             >
@@ -82,13 +82,13 @@ export default function Navbar() {
         <div className="ml-auto flex items-center gap-2">
           {/* Dark mode toggle */}
           <div className="flex items-center gap-1.5">
-            <Sun className="h-4 w-4 text-amber-500" />
+            <Sun className="h-4 w-4 text-red-500" />
             <Switch
               checked={theme === 'dark'}
               onCheckedChange={(checked) => setTheme(checked ? 'dark' : 'light')}
-              className="data-[state=checked]:bg-orange-500"
+              className="data-[state=checked]:bg-red-600"
             />
-            <Moon className="h-4 w-4 text-orange-500" />
+            <Moon className="h-4 w-4 text-red-500" />
           </div>
 
           <Separator orientation="vertical" className="h-6 mx-1" />
@@ -98,7 +98,7 @@ export default function Navbar() {
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" className="flex items-center gap-2 px-2">
                 <Avatar className="h-7 w-7">
-                  <AvatarFallback className="bg-gradient-to-br from-orange-400 to-amber-500 text-white text-xs">
+                  <AvatarFallback className="bg-gradient-to-br from-red-500 to-rose-600 text-white text-xs">
                     {user?.username?.charAt(0).toUpperCase() || 'U'}
                   </AvatarFallback>
                 </Avatar>
@@ -127,10 +127,10 @@ export default function Navbar() {
             </SheetTrigger>
             <SheetContent side="left" className="w-64">
               <SheetTitle className="flex items-center gap-2 mb-4">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-orange-400 to-amber-500 shadow-sm">
+                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-red-500 to-rose-600 shadow-sm">
                   <Flame className="h-4 w-4 text-white" />
                 </div>
-                <span className="font-bold bg-gradient-to-r from-orange-600 to-amber-600 bg-clip-text text-transparent">
+                <span className="font-bold bg-gradient-to-r from-red-700 to-rose-700 bg-clip-text text-transparent">
                   Pemadam Kelaparan
                 </span>
               </SheetTitle>
@@ -142,8 +142,8 @@ export default function Navbar() {
                     variant={currentPage === link.page ? 'default' : 'ghost'}
                     className={
                       currentPage === link.page
-                        ? 'bg-gradient-to-r from-orange-500 to-amber-500 text-white hover:from-orange-600 hover:to-amber-600 justify-start shadow-sm'
-                        : 'justify-start text-muted-foreground hover:text-orange-600 dark:hover:text-orange-400'
+                        ? 'bg-gradient-to-r from-red-600 to-rose-600 text-white hover:from-red-700 hover:to-rose-700 justify-start shadow-sm'
+                        : 'justify-start text-muted-foreground hover:text-red-600 dark:hover:text-red-400'
                     }
                     onClick={() => handleNavClick(link.page)}
                   >

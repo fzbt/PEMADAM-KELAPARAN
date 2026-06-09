@@ -56,28 +56,28 @@ export default function KasirDashboard() {
       value: data?.myTotalTransactions?.toString() ?? '-',
       icon: <ShoppingCart className="h-5 w-5" />,
       description: 'Semua waktu',
-      color: 'from-orange-400 to-amber-500',
+      color: 'from-red-500 to-rose-600',
     },
     {
       title: 'Total Penjualan Saya',
       value: data ? formatRupiah(data.myTotalSales) : '-',
       icon: <DollarSign className="h-5 w-5" />,
       description: 'Semua waktu',
-      color: 'from-amber-400 to-yellow-500',
+      color: 'from-rose-500 to-red-600',
     },
     {
       title: 'Transaksi Hari Ini',
       value: data?.myTodayTransactions?.toString() ?? '-',
       icon: <Calendar className="h-5 w-5" />,
       description: 'Transaksi hari ini',
-      color: 'from-orange-500 to-red-500',
+      color: 'from-red-600 to-rose-600',
     },
     {
       title: 'Penjualan Hari Ini',
       value: data ? formatRupiah(data.myTodaySales) : '-',
       icon: <TrendingUp className="h-5 w-5" />,
       description: 'Pendapatan hari ini',
-      color: 'from-amber-500 to-orange-600',
+      color: 'from-rose-600 to-red-700',
     },
   ];
 
