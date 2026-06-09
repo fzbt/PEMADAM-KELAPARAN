@@ -1,6 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import connectDB from "@/lib/mongodb";
+import { User } from "@/lib/models";
 import { getAuthUser } from "@/lib/auth";
+
+function serializeDoc(doc: any) {
+  if (!doc) return doc;
+  const obj = doc.toObject ? doc.toObject() : doc;
+  if (obj._id) obj.id = obj._id.toString();
+  delete obj._id;
+  delete obj.__v;
+  return obj;
+}
 
 export async function GET(request: NextRequest) {
   try {
@@ -12,14 +22,9 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const user = await db.user.findUnique({
-      where: { id: authUser.id },
-      select: {
-        id: true,
-        username: true,
-        role: true,
-      },
-    });
+    await connectDB();
+
+    const user = await User.findById(authUser.id).select("id username role");
 
     if (!user) {
       return NextResponse.json(
@@ -28,7 +33,15 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    return NextResponse.json({ user });
+    const serialized = serializeDoc(user);
+
+    return NextResponse.json({
+      user: {
+        id: serialized.id,
+        username: serialized.username,
+        role: serialized.role,
+      },
+    });
   } catch (error) {
     console.error("Auth me error:", error);
     return NextResponse.json(

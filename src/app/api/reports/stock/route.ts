@@ -1,6 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import connectDB from "@/lib/mongodb";
+import { Product } from "@/lib/models";
 import { getAuthUser } from "@/lib/auth";
+
+function serializeDoc(doc: any) {
+  if (!doc) return doc;
+  const obj = doc.toObject ? doc.toObject() : doc;
+  if (obj._id) obj.id = obj._id.toString();
+  delete obj._id;
+  delete obj.__v;
+  return obj;
+}
+
+function serializeDocs(docs: any[]) {
+  return docs.map(serializeDoc);
+}
 
 export async function GET(request: NextRequest) {
   try {
@@ -19,33 +33,34 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    await connectDB();
+
     const search = request.nextUrl.searchParams.get("search") || "";
     const category = request.nextUrl.searchParams.get("category") || "";
     const sortByStock = request.nextUrl.searchParams.get("sortByStock") === "true";
 
-    const where: Record<string, unknown> = {};
+    const filter: Record<string, unknown> = {};
 
     if (search) {
-      where.name = { contains: search };
+      filter.name = { $regex: search, $options: "i" };
     }
 
     if (category) {
-      where.category = category;
+      filter.category = category;
     }
 
-    const products = await db.product.findMany({
-      where,
-      orderBy: sortByStock ? { stock: "asc" } : { name: "asc" },
-    });
+    const sort = sortByStock ? { stock: 1 } : { name: 1 };
+    const products = await Product.find(filter).sort(sort);
 
-    const totalStock = products.reduce((sum, p) => sum + p.stock, 0);
-    const lowStockCount = products.filter((p) => p.stock < 10).length;
-    const outOfStockCount = products.filter((p) => p.stock === 0).length;
+    const serializedProducts = serializeDocs(products);
+    const totalStock = serializedProducts.reduce((sum: number, p: any) => sum + p.stock, 0);
+    const lowStockCount = serializedProducts.filter((p: any) => p.stock < 10).length;
+    const outOfStockCount = serializedProducts.filter((p: any) => p.stock === 0).length;
 
     return NextResponse.json({
-      products,
+      products: serializedProducts,
       summary: {
-        totalProducts: products.length,
+        totalProducts: serializedProducts.length,
         totalStock,
         lowStockCount,
         outOfStockCount,

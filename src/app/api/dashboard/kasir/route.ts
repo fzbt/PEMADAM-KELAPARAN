@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import connectDB from "@/lib/mongodb";
+import { Transaction } from "@/lib/models";
 import { getAuthUser } from "@/lib/auth";
 
 export async function GET(request: NextRequest) {
@@ -19,17 +20,26 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    await connectDB();
+
     // My total transactions count
-    const myTotalTransactions = await db.transaction.count({
-      where: { kasirId: authUser.id },
+    const myTotalTransactions = await Transaction.countDocuments({
+      kasirId: authUser.id,
     });
 
     // My total sales amount
-    const mySalesResult = await db.transaction.aggregate({
-      _sum: { totalPrice: true },
-      where: { kasirId: authUser.id },
-    });
-    const myTotalSales = mySalesResult._sum.totalPrice || 0;
+    const mySalesResult = await Transaction.aggregate([
+      {
+        $match: { kasirId: authUser.id },
+      },
+      {
+        $group: {
+          _id: null,
+          totalPrice: { $sum: "$totalPrice" },
+        },
+      },
+    ]);
+    const myTotalSales = mySalesResult.length > 0 ? mySalesResult[0].totalPrice : 0;
 
     // Today's date range
     const today = new Date();
@@ -38,28 +48,27 @@ export async function GET(request: NextRequest) {
     todayEnd.setHours(23, 59, 59, 999);
 
     // My today's transactions count
-    const myTodayTransactions = await db.transaction.count({
-      where: {
-        kasirId: authUser.id,
-        createdAt: {
-          gte: today,
-          lte: todayEnd,
-        },
-      },
+    const myTodayTransactions = await Transaction.countDocuments({
+      kasirId: authUser.id,
+      createdAt: { $gte: today, $lte: todayEnd },
     });
 
     // My today's sales amount
-    const myTodaySalesResult = await db.transaction.aggregate({
-      _sum: { totalPrice: true },
-      where: {
-        kasirId: authUser.id,
-        createdAt: {
-          gte: today,
-          lte: todayEnd,
+    const myTodaySalesResult = await Transaction.aggregate([
+      {
+        $match: {
+          kasirId: authUser.id,
+          createdAt: { $gte: today, $lte: todayEnd },
         },
       },
-    });
-    const myTodaySales = myTodaySalesResult._sum.totalPrice || 0;
+      {
+        $group: {
+          _id: null,
+          totalPrice: { $sum: "$totalPrice" },
+        },
+      },
+    ]);
+    const myTodaySales = myTodaySalesResult.length > 0 ? myTodaySalesResult[0].totalPrice : 0;
 
     return NextResponse.json({
       myTotalTransactions,

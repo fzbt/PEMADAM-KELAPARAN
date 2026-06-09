@@ -1,6 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import connectDB from "@/lib/mongodb";
+import { Transaction, Product } from "@/lib/models";
 import { getAuthUser } from "@/lib/auth";
+
+function serializeDoc(doc: any) {
+  if (!doc) return doc;
+  const obj = doc.toObject ? doc.toObject() : doc;
+  if (obj._id) obj.id = obj._id.toString();
+  delete obj._id;
+  delete obj.__v;
+  return obj;
+}
+
+function serializeDocs(docs: any[]) {
+  return docs.map(serializeDoc);
+}
 
 export async function GET(request: NextRequest) {
   try {
@@ -19,23 +33,27 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    await connectDB();
+
     // Total sales amount
-    const totalSalesResult = await db.transaction.aggregate({
-      _sum: { totalPrice: true },
-    });
-    const totalSales = totalSalesResult._sum.totalPrice || 0;
+    const totalSalesResult = await Transaction.aggregate([
+      {
+        $group: {
+          _id: null,
+          totalPrice: { $sum: "$totalPrice" },
+        },
+      },
+    ]);
+    const totalSales = totalSalesResult.length > 0 ? totalSalesResult[0].totalPrice : 0;
 
     // Total transactions count
-    const totalTransactions = await db.transaction.count();
+    const totalTransactions = await Transaction.countDocuments({});
 
     // Total products count
-    const totalProducts = await db.product.count();
+    const totalProducts = await Product.countDocuments({});
 
     // Low stock products (stock < 10)
-    const lowStockProducts = await db.product.findMany({
-      where: { stock: { lt: 10 } },
-      orderBy: { stock: "asc" },
-    });
+    const lowStockProducts = await Product.find({ stock: { $lt: 10 } }).sort({ stock: 1 });
 
     // Today's sales
     const today = new Date();
@@ -43,24 +61,23 @@ export async function GET(request: NextRequest) {
     const todayEnd = new Date();
     todayEnd.setHours(23, 59, 59, 999);
 
-    const todaySalesResult = await db.transaction.aggregate({
-      _sum: { totalPrice: true },
-      where: {
-        createdAt: {
-          gte: today,
-          lte: todayEnd,
+    const todaySalesResult = await Transaction.aggregate([
+      {
+        $match: {
+          createdAt: { $gte: today, $lte: todayEnd },
         },
       },
-    });
-    const todaySales = todaySalesResult._sum.totalPrice || 0;
+      {
+        $group: {
+          _id: null,
+          totalPrice: { $sum: "$totalPrice" },
+        },
+      },
+    ]);
+    const todaySales = todaySalesResult.length > 0 ? todaySalesResult[0].totalPrice : 0;
 
-    const todayTransactions = await db.transaction.count({
-      where: {
-        createdAt: {
-          gte: today,
-          lte: todayEnd,
-        },
-      },
+    const todayTransactions = await Transaction.countDocuments({
+      createdAt: { $gte: today, $lte: todayEnd },
     });
 
     // Daily sales data for the last 7 days
@@ -74,28 +91,27 @@ export async function GET(request: NextRequest) {
       dayEnd.setDate(dayEnd.getDate() - i);
       dayEnd.setHours(23, 59, 59, 999);
 
-      const dayResult = await db.transaction.aggregate({
-        _sum: { totalPrice: true },
-        where: {
-          createdAt: {
-            gte: dayStart,
-            lte: dayEnd,
+      const dayResult = await Transaction.aggregate([
+        {
+          $match: {
+            createdAt: { $gte: dayStart, $lte: dayEnd },
           },
         },
-      });
+        {
+          $group: {
+            _id: null,
+            totalPrice: { $sum: "$totalPrice" },
+          },
+        },
+      ]);
 
-      const dayCount = await db.transaction.count({
-        where: {
-          createdAt: {
-            gte: dayStart,
-            lte: dayEnd,
-          },
-        },
+      const dayCount = await Transaction.countDocuments({
+        createdAt: { $gte: dayStart, $lte: dayEnd },
       });
 
       dailySales.push({
         date: dayStart.toISOString().split("T")[0],
-        total: dayResult._sum.totalPrice || 0,
+        total: dayResult.length > 0 ? dayResult[0].totalPrice : 0,
         count: dayCount,
       });
     }
@@ -104,7 +120,7 @@ export async function GET(request: NextRequest) {
       totalSales,
       totalTransactions,
       totalProducts,
-      lowStockProducts,
+      lowStockProducts: serializeDocs(lowStockProducts),
       todaySales,
       todayTransactions,
       dailySales,

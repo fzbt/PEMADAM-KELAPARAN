@@ -1,6 +1,20 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import connectDB from "@/lib/mongodb";
+import { Product } from "@/lib/models";
 import { getAuthUser } from "@/lib/auth";
+
+function serializeDoc(doc: any) {
+  if (!doc) return doc;
+  const obj = doc.toObject ? doc.toObject() : doc;
+  if (obj._id) obj.id = obj._id.toString();
+  delete obj._id;
+  delete obj.__v;
+  return obj;
+}
+
+function serializeDocs(docs: any[]) {
+  return docs.map(serializeDoc);
+}
 
 export async function GET(request: NextRequest) {
   try {
@@ -12,25 +26,24 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    await connectDB();
+
     const search = request.nextUrl.searchParams.get("search") || "";
     const category = request.nextUrl.searchParams.get("category") || "";
 
-    const where: Record<string, unknown> = {};
+    const filter: Record<string, unknown> = {};
 
     if (search) {
-      where.name = { contains: search };
+      filter.name = { $regex: search, $options: "i" };
     }
 
     if (category) {
-      where.category = category;
+      filter.category = category;
     }
 
-    const products = await db.product.findMany({
-      where,
-      orderBy: { createdAt: "desc" },
-    });
+    const products = await Product.find(filter).sort({ createdAt: -1 });
 
-    return NextResponse.json({ products });
+    return NextResponse.json({ products: serializeDocs(products) });
   } catch (error) {
     console.error("Get products error:", error);
     return NextResponse.json(
@@ -57,6 +70,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    await connectDB();
+
     const body = await request.json();
     const { name, price, stock, image, category } = body;
 
@@ -74,17 +89,15 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const product = await db.product.create({
-      data: {
-        name,
-        price,
-        stock: stock ?? 0,
-        image: image ?? "",
-        category: category ?? "Lainnya",
-      },
+    const product = await Product.create({
+      name,
+      price,
+      stock: stock ?? 0,
+      image: image ?? "",
+      category: category ?? "Lainnya",
     });
 
-    return NextResponse.json({ product }, { status: 201 });
+    return NextResponse.json({ product: serializeDoc(product) }, { status: 201 });
   } catch (error) {
     console.error("Create product error:", error);
     return NextResponse.json(

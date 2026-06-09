@@ -1,6 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import connectDB from "@/lib/mongodb";
+import { Product } from "@/lib/models";
 import { getAuthUser } from "@/lib/auth";
+
+function serializeDoc(doc: any) {
+  if (!doc) return doc;
+  const obj = doc.toObject ? doc.toObject() : doc;
+  if (obj._id) obj.id = obj._id.toString();
+  delete obj._id;
+  delete obj.__v;
+  return obj;
+}
 
 export async function GET(
   request: NextRequest,
@@ -15,10 +25,10 @@ export async function GET(
       );
     }
 
+    await connectDB();
+
     const { id } = await params;
-    const product = await db.product.findUnique({
-      where: { id },
-    });
+    const product = await Product.findById(id);
 
     if (!product) {
       return NextResponse.json(
@@ -27,7 +37,7 @@ export async function GET(
       );
     }
 
-    return NextResponse.json({ product });
+    return NextResponse.json({ product: serializeDoc(product) });
   } catch (error) {
     console.error("Get product error:", error);
     return NextResponse.json(
@@ -57,8 +67,10 @@ export async function PUT(
       );
     }
 
+    await connectDB();
+
     const { id } = await params;
-    const existing = await db.product.findUnique({ where: { id } });
+    const existing = await Product.findById(id);
     if (!existing) {
       return NextResponse.json(
         { error: "Produk tidak ditemukan" },
@@ -76,18 +88,16 @@ export async function PUT(
       );
     }
 
-    const product = await db.product.update({
-      where: { id },
-      data: {
-        ...(name !== undefined && { name }),
-        ...(price !== undefined && { price }),
-        ...(stock !== undefined && { stock }),
-        ...(image !== undefined && { image }),
-        ...(category !== undefined && { category }),
-      },
-    });
+    const updateData: Record<string, unknown> = {};
+    if (name !== undefined) updateData.name = name;
+    if (price !== undefined) updateData.price = price;
+    if (stock !== undefined) updateData.stock = stock;
+    if (image !== undefined) updateData.image = image;
+    if (category !== undefined) updateData.category = category;
 
-    return NextResponse.json({ product });
+    const product = await Product.findByIdAndUpdate(id, updateData, { new: true });
+
+    return NextResponse.json({ product: serializeDoc(product) });
   } catch (error) {
     console.error("Update product error:", error);
     return NextResponse.json(
@@ -117,8 +127,10 @@ export async function DELETE(
       );
     }
 
+    await connectDB();
+
     const { id } = await params;
-    const existing = await db.product.findUnique({ where: { id } });
+    const existing = await Product.findById(id);
     if (!existing) {
       return NextResponse.json(
         { error: "Produk tidak ditemukan" },
@@ -126,7 +138,7 @@ export async function DELETE(
       );
     }
 
-    await db.product.delete({ where: { id } });
+    await Product.findByIdAndDelete(id);
 
     return NextResponse.json({ message: "Produk berhasil dihapus" });
   } catch (error) {

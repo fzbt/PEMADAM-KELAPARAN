@@ -1,9 +1,21 @@
 import { NextRequest, NextResponse } from "next/server";
-import { db } from "@/lib/db";
+import connectDB from "@/lib/mongodb";
+import { User } from "@/lib/models";
 import { comparePassword, createToken } from "@/lib/auth";
+
+function serializeDoc(doc: any) {
+  if (!doc) return doc;
+  const obj = doc.toObject ? doc.toObject() : doc;
+  if (obj._id) obj.id = obj._id.toString();
+  delete obj._id;
+  delete obj.__v;
+  return obj;
+}
 
 export async function POST(request: NextRequest) {
   try {
+    await connectDB();
+
     const body = await request.json();
     const { username, password } = body;
 
@@ -14,9 +26,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const user = await db.user.findUnique({
-      where: { username },
-    });
+    const user = await User.findOne({ username });
 
     if (!user) {
       return NextResponse.json(
@@ -34,7 +44,7 @@ export async function POST(request: NextRequest) {
     }
 
     const token = createToken({
-      id: user.id,
+      id: user._id.toString(),
       username: user.username,
       role: user.role,
     });
@@ -42,7 +52,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       token,
       user: {
-        id: user.id,
+        id: user._id.toString(),
         username: user.username,
         role: user.role,
       },
