@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  username  String   @unique
+  password  String
+  role      String   @default("kasir") // "admin" or "kasir"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  transactions Transaction[]
+}
+
+model Product {
+  id        String   @id @default(cuid())
+  name      String
+  price     Int
+  stock     Int      @default(0)
+  image     String   @default("")
+  category  String   @default("Lainnya")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  transactionDetails TransactionDetail[]
+}
+
+model Transaction {
+  id          String   @id @default(cuid())
+  kasirId     String
+  totalPrice  Int
+  payment     Int
+  change      Int
+  createdAt   DateTime @default(now())
+
+  kasir            User                @relation(fields: [kasirId], references: [id])
+  transactionDetails TransactionDetail[]
+}
+
+model TransactionDetail {
+  id            String   @id @default(cuid())
+  transactionId String
+  productId     String
+  quantity      Int
+  subtotal      Int
+
+  transaction Transaction @relation(fields: [transactionId], references: [id])
+  product     Product     @relation(fields: [productId], references: [id])
+}
