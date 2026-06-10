@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import connectDB from "@/lib/mongodb";
 import { Transaction } from "@/lib/models";
 import { getAuthUser } from "@/lib/auth";
+import mongoose from "mongoose";
 
 export async function GET(request: NextRequest) {
   try {
@@ -22,6 +23,9 @@ export async function GET(request: NextRequest) {
 
     await connectDB();
 
+    // Convert string ID to ObjectId for aggregation
+    const kasirObjectId = new mongoose.Types.ObjectId(authUser.id);
+
     // My total transactions count
     const myTotalTransactions = await Transaction.countDocuments({
       kasirId: authUser.id,
@@ -30,7 +34,7 @@ export async function GET(request: NextRequest) {
     // My total sales amount
     const mySalesResult = await Transaction.aggregate([
       {
-        $match: { kasirId: authUser.id },
+        $match: { kasirId: kasirObjectId },
       },
       {
         $group: {
@@ -57,7 +61,7 @@ export async function GET(request: NextRequest) {
     const myTodaySalesResult = await Transaction.aggregate([
       {
         $match: {
-          kasirId: authUser.id,
+          kasirId: kasirObjectId,
           createdAt: { $gte: today, $lte: todayEnd },
         },
       },

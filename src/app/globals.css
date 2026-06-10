@@ -112,6 +112,13 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+body {
+  font-family: var(--font-poppins), sans-serif;
+}
+
+h1, h2, h3, .font-heading {
+  font-family: var(--font-bebas), sans-serif;
+}
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -45,3 +45,21 @@ export default function RootLayout({
     </html>
   );
 }
+
+// Cara 1: Google Fonts (recommended)
+import { Poppins, Bebas_Neue } from 'next/font/google';
+
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-poppins',
+});
+
+const bebasNeue = Bebas_Neue({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-bebas',
+});
+
+// Di <body>:
+<body className={`${poppins.variable} ${bebasNeue.variable}`}></body>
